@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Blender / Maya leftovers
+*.blend1
+*.blend2
+
+# Claude work folders (job data lives next to the scenes, never in the repo)
+claude_edit_work/

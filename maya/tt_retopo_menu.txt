@@ -1,0 +1,53 @@
+# TT_retopo menu and shelf layout. Edit freely, then TT_retopo > Reload Menu (or restart Maya).
+#
+#   Label = command          a menu item (keep the command as it is, change the label)
+#   ---                      a divider line
+#   > Name                   start a submenu; items below go into it...
+#   <                        ...until this line
+#   # text                   a comment, ignored
+#
+# Order here is the order in the menu. A line Maya can't read is skipped with a warning.
+# The greyed "Job: ..." line always stays at the top.
+
+[Menu]
+Switch Job... = ttr.switch_job_ui()
+Create Blender File (next version, current job loaded) = ttr.create_blender_file()
+---
+Export Selected to Blender (new job) = print(ttr.export())
+Add Selected to Current Job = ttr.add_selected_ui()
+Import from Blender (ignore if part already present) (current job) = print(ttr.import_approved())
+Re-import Current Job (replaces your Maya edits)... = print(ttr.reimport_ui())
+Reimport Selected with Blender's Version = print(ttr.replace_selected())
+---
+Add Selected to Current Job = ttr.add_selected_ui()
+Remove Selected from Current Job... = ttr.remove_from_job()
+---
+Before Only = ttr.show('before')
+After Only = ttr.show('after_only')
+Toggle Before / After = ttr.toggle()
+Show both = ttr.show('both')
+Toggle Side by Side = ttr.side_by_side()
+---
+Select Parts Not in After = ttr.select_not_in_after()
+Keep Selected As Is (no retopo) = ttr.keep_as_is()
+Undo Keep for Selected = ttr.unkeep()
+Retag Selected (After part + its originals) = ttr.retag()
+---
+Discard Imported (current job) = ttr.discard()
+Open Current Job Folder = import os; os.startfile(ttr.latest_job())
+Move Old Jobs Next to Their Scenes... = ttr.move_jobs_ui()
+---
+Edit This Menu... = ttr.edit_menu_file()
+Reload Menu = ttr.install_menu()
+
+# Shelf buttons:   Button label | hover text = command
+[Shelf]
+Exp | Export selected to Blender (new job) = print(ttr.export())
+Add | Add selected to the current job = ttr.add_selected_ui()
+Imp | Import from Blender (current job) = print(ttr.import_approved())
+Job | Switch job (pick which job Maya uses) = ttr.switch_job_ui()
+Bef | Before only (originals, no optimized parts) = ttr.show('before')
+Aft | After only (just the optimized parts, the original asset hidden) = ttr.show('after_only')
+B|A | Toggle before / after = ttr.toggle()
+Rest | Select the original parts with nothing in After yet = ttr.select_not_in_after()
+Keep | Keep selected as is: copy them into After without retopo = ttr.keep_as_is()

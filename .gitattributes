@@ -1,0 +1,2 @@
+# keep LF line endings as the files have them (Maya and Blender read either)
+* text=auto eol=lf
